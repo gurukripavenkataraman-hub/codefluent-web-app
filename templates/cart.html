@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-8">
+    <div>
+        <h1 class="text-2xl font-black text-slate-900">Your Workspace Cart</h1>
+        <p class="text-xs text-slate-500 mt-1">Review your selected courses before unlocking access</p>
+    </div>
+
+    {% if cart_items %}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Cart Items List -->
+        <div class="md:col-span-2 space-y-4">
+            {% for id, item in cart_items.items() %}
+            <div class="border border-sky-200 bg-sky-50/70 p-4 rounded-xl flex items-center justify-between gap-4 shadow-sm">
+                <div>
+                    <h3 class="font-bold text-sm text-slate-900">{{ item.name }}</h3>
+                    <p class="text-xs text-slate-500 font-mono mt-0.5">{{ item.level }} • {{ item.duration }}</p>
+                </div>
+                <div class="text-right">
+                    <span class="text-sm font-bold text-sky-600 font-mono">₹{{ item.price }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Order Summary Card (Light Pink Box) -->
+        <div class="border border-rose-200 bg-rose-50 p-6 rounded-2xl h-fit space-y-4 shadow-md">
+            <h2 class="text-sm font-bold text-rose-900 uppercase tracking-wider border-b border-rose-200 pb-3">Summary</h2>
+            <div class="space-y-2 text-xs">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal</span>
+                    <span class="font-mono">₹{{ total }}</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Tax / Gateway Fee</span>
+                    <span class="font-mono">₹0</span>
+                </div>
+                <div class="flex justify-between text-slate-900 font-bold text-sm pt-3 border-t border-rose-200">
+                    <span>Total Amount</span>
+                    <span class="text-rose-600 font-mono">₹{{ total }}</span>
+                </div>
+            </div>
+
+            <form action="/checkout" method="POST" class="pt-2">
+                <button type="submit" class="w-full bg-rose-400 text-white font-bold text-xs py-3 rounded-xl hover:bg-rose-500 transition shadow-md shadow-rose-200">
+                    Complete Purchase & Unlock
+                </button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <div class="border border-dashed border-sky-200 bg-sky-50/50 p-12 text-center rounded-2xl">
+        <h3 class="text-sm font-bold text-slate-800 mb-1">Your cart is empty</h3>
+        <p class="text-xs text-slate-500 mb-6">Browse our curated catalog and enroll in technical tracks.</p>
+        <a href="/catalog" class="inline-flex bg-sky-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl hover:bg-sky-600 transition shadow-md shadow-sky-200">
+            Explore Catalog
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
